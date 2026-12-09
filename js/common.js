@@ -4,6 +4,16 @@ const ST = {'Nuevo':'#FF5263','En preparación':'#FF9F43','Listo':'#5425A8','Ent
 const $ = s => document.querySelector(s);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const money = n => (CFG.CURRENCY || 'S/') + ' ' + Number(n || 0).toFixed(2);
+const DISH_IMAGES = {
+  'Ceviche Clásico':'img/1.jpg',
+  'Papa a la Huancaína':'img/2.jpg',
+  'Lomo Saltado':'img/3.jpg',
+  'Ají de Gallina':'img/4.jpg',
+  'Trucha Frita':'img/5.jpg',
+  'Sopa a la Minuta':'img/6.jpg',
+  'Suspiro a la Limeña':'img/7.jpg',
+  'Chicha Morada':'img/8.jpg'
+};
 const PAL = {'Entradas':['#FF9F43','#FFD166','#5BAA5B'],'Platos de fondo':['#B5532B','#FFC857','#FFF3E9'],'Sopas':['#F2B84B','#E4572E','#7FB069'],'Postres':['#F4D6A0','#FF5263','#FFF3E9'],'Bebidas':['#7A1F5C','#FF5263','#FFF3E9']};
 // Imagen de respaldo (plato ilustrado) cuando el producto no tiene foto
 function plate(p){
@@ -17,4 +27,4 @@ function plate(p){
   const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 140"><defs><radialGradient id="g" cx=".5" cy=".4" r=".8"><stop offset="0" stop-color="#6b3fc4"/><stop offset="1" stop-color="#242033"/></radialGradient></defs><rect width="200" height="140" fill="url(#g)"/><circle cx="30" cy="20" r="26" fill="#FF9F43" opacity=".18"/>${body}</svg>`;
   return 'data:image/svg+xml;utf8,' + encodeURIComponent(svg);
 }
-const imgOf = p => p.img || plate(p);
+const imgOf = p => p.img || DISH_IMAGES[p.name] || plate(p);
